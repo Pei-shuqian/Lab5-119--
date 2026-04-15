@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab5 - 个人简历DIV版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background-color: #f0f2f5;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .resume-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .resume-row {
+            display: flex;
+            width: 100%;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .resume-row:last-child {
+            border-bottom: none;
+        }
+
+        .resume-col {
+            padding: 12px 15px;
+            text-align: center;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .resume-col.header {
+            background-color: #7ac9f0;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        /* ========== 第一行：姓名性别年龄 ========== */
+        .row-1 {
+            height: 40px;
+            min-height: unset;
+            position: relative;
+        }
+        .row-1 .content-wrap {
+            display: flex;
+            width: calc(100% - 150px);
+            height: 40px;
+        }
+        .row-1 .resume-col {
+            padding: 2px 15px;
+            height: 40px;
+        }
+
+        .row-1 .col-name      { width: 16.666%; }
+        .row-1 .col-name-val  { width: 16.666%; }
+        .row-1 .col-gender    { width: 16.666%; }
+        .row-1 .col-gender-val{ width: 16.666%; }
+        .row-1 .col-age       { width: 16.666%; }
+        .row-1 .col-age-val   { width: 16.666%; }
+
+        /* 照片固定不动 */
+        .row-1 .col-photo {
+            width: 150px;
+            height: 180px;
+            background-color: #7ac9f0;
+            padding: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            overflow: hidden;
+        }
+        .row-1 .col-photo img {
+            width: 150px;
+            height: 180px;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        /* ========== 第2、3、4行 统一宽度 ========== */
+        .row-2, .row-3, .row-4 {
+            width: calc(100% - 150px);
+        }
+
+        /* 第二行：籍贯 电话 邮箱 */
+        .row-2 .col-hometown     { width: 16.666%; }
+        .row-2 .col-hometown-val { width: 16.666%; }
+        .row-2 .col-phone        { width: 16.666%; }
+        .row-2 .col-phone-val    { width: 16.666%; }
+        .row-2 .col-email        { width: 16.666%; }
+        .row-2 .col-email-val    { width: 16.666%; }
+
+        /* 第三行：学历 状况 婚姻 */
+        .row-3 .col-edu          { width: 16.666%; }
+        .row-3 .col-edu-val      { width: 16.666%; }
+        .row-3 .col-status       { width: 16.666%; }
+        .row-3 .col-status-val   { width: 16.666%; }
+        .row-3 .col-marriage     { width: 16.666%; }
+        .row-3 .col-marriage-val { width: 16.666%; }
+
+        /* 第四行：求职意向 专业 毕业院校 */
+        .row-4 .col-job          { width: 16.666%; }
+        .row-4 .col-job-val      { width: 16.666%; }
+        .row-4 .col-major        { width: 16.666%; }
+        .row-4 .col-major-val    { width: 16.666%; }
+        .row-4 .col-school       { width: 16.666%; }
+        .row-4 .col-school-val   { width: 16.666%; }
+
+        /* ========== 核心修改：下面四行统一对齐上方 ========== */
+        .full-row {
+            width: calc(100% - 150px) !important; /* 和上面完全对齐 */
+        }
+        .full-row .resume-col {
+            width: 100%;
+            text-align: left;
+            justify-content: flex-start;
+        }
+        .full-row .resume-col.header {
+            width: 16.666%;
+            text-align: center;
+            justify-content: center;
+        }
+        .full-row .resume-col.content {
+            width: 83.334%;
+            text-align: left;
+            justify-content: flex-start;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .col-photo:hover img {
+            opacity: 0.5;
+        }
+        .col-photo:hover .play-btn {
+            display: flex;
+        }
+
+        .resume-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-align: center;
+            color: #000000;
+        }
+
+        .fixed-ad {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 150px;
+            background: #ff4444;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            z-index: 999;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+<div class="fixed-ad">
+    招聘前端开发工程师！
+</div>
+
+<div class="resume-container">
+    <div class="resume-title">个人简历</div>
+
+    <div class="resume-row row-1">
+        <div class="content-wrap">
+            <div class="resume-col header col-name">姓名</div>
+            <div class="resume-col col-name-val">裴姝倩</div>
+            <div class="resume-col header col-gender">性别</div>
+            <div class="resume-col col-gender-val">女</div>
+            <div class="resume-col header col-age">年龄</div>
+            <div class="resume-col col-age-val">20</div>
+        </div>
+        <div class="resume-col col-photo">
+            <img src="1.jpg" alt="个人照片">
+            <div class="play-btn">▶</div>
+        </div>
+    </div>
+
+    <div class="resume-row row-2">
+        <div class="resume-col header col-hometown">📮籍贯</div>
+        <div class="resume-col col-hometown-val">山东省泰安市</div>
+        <div class="resume-col header col-phone">☎️电话</div>
+        <div class="resume-col col-phone-val">19806289809</div>
+        <div class="resume-col header col-email">📧邮箱</div>
+        <div class="resume-col col-email-val">2256899036@qq.com</div>
+    </div>
+
+    <div class="resume-row row-3">
+        <div class="resume-col header col-edu">🎓学历</div>
+        <div class="resume-col col-edu-val">本科</div>
+        <div class="resume-col header col-status">⚠️状况</div>
+        <div class="resume-col col-status-val">良好</div>
+        <div class="resume-col header col-marriage">💒状况</div>
+        <div class="resume-col col-marriage-val">未婚</div>
+    </div>
+
+    <div class="resume-row row-4">
+        <div class="resume-col header col-job">💼求职意向</div>
+        <div class="resume-col col-job-val">前端开发工程师</div>
+        <div class="resume-col header col-major">📚专业</div>
+        <div class="resume-col col-major-val">计算机科学与技术</div>
+        <div class="resume-col header col-school">🏫毕业院校</div>
+        <div class="resume-col col-school-val">烟台理工学院</div>
+    </div>
+
+    <div class="resume-row full-row">
+        <div class="resume-col header">技能证书</div>
+        <div class="resume-col content">驾驶证</div>
+    </div>
+
+    <div class="resume-row full-row">
+        <div class="resume-col header">个人特长与爱好</div>
+        <div class="resume-col content">特长：基本掌握关于计算机方面的知识；爱好：运动、摄影，旅游。</div>
+    </div>
+
+    <div class="resume-row full-row">
+        <div class="resume-col header">项目经历</div>
+        <div class="resume-col content">能够根据需求用 HTML 写页面结构，用 CSS 调整文字、颜色和布局，让页面看起来整齐清晰。</div>
+    </div>
+
+    <div class="resume-row full-row">
+        <div class="resume-col header">自我评价</div>
+        <div class="resume-col content">
+            本人性格开朗乐观，具备较强的责任心与团队协作精神，学习能力强，能够快速适应新环境与新技术。<br>
+            在校期间，我系统掌握了数据结构、计算机组成原理、数据库等核心理论知识，并具备扎实的C/C++、Java、Python编程功底。<br>
+            能够运用HTML/CSS进行页面搭建，完成代码编写、调试与优化。
+        </div>
+    </div>
+</div>
+</body>
+</html>
